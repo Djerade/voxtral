@@ -1,0 +1,47 @@
+# Voxtral Mini — 4.7B parameters
+# Backbone: Ministral 3B
+
+model:
+  vocab_size: 32768
+  hidden_size: 3072
+  n_layers: 36
+  n_heads: 24
+  n_kv_heads: 8
+  ffn_hidden_size: 9216
+  rms_norm_eps: 1.0e-5
+  max_position_embeddings: 32768
+  rope_theta: 1000000.0
+  encoder_dim: 1280
+  downsample_factor: 4
+  model_type: "voxtral-mini"
+
+pretrain:
+  warmup_steps: 5000
+  warmup_lr: 1.0e-4
+  total_steps: 500000
+  learning_rate: 3.0e-4
+  weight_decay: 0.1
+  gradient_clip: 1.0
+  batch_size: 32
+  repeat_ratio: 0.5
+  text_data_ratio: 0.1
+
+sft:
+  learning_rate: 2.0e-5
+  weight_decay: 0.05
+  gradient_clip: 1.0
+  batch_size: 16
+  num_epochs: 3
+  warmup_ratio: 0.03
+  qa_ratio: 0.5
+  audio_only_ratio: 0.3
+  transcribe_ratio: 0.2
+
+dpo:
+  beta: 0.1
+  learning_rate: 5.0e-7
+  batch_size: 8
+  num_epochs: 1
+  sampling_temperature: 0.5
+  online: true
+  ref_update_every: 100
